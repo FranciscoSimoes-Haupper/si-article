@@ -1,6 +1,6 @@
 # Protocolo de revisão de âmbito sobre o emparelhamento na reconciliação bancária
 
-**Versão 1.0 · 20 de novembro de 2026 · Fase 1 do SI Article**
+**Versão 1.1 · 20 de novembro de 2026 · Fase 1 do SI Article**
 
 A revisão vai mapear como se avaliam métodos que ligam movimentos bancários a registos contabilísticos. A unidade de comparação é a tarefa avaliada sob um protocolo definido. Um resultado de ordenação entre candidatos conhecidos, uma decisão sobre um par e a reconciliação integral de um grupo respondem a perguntas diferentes.
 
@@ -51,22 +51,19 @@ Aplicar a sequência JBI. A exploração inicial encontrou estudos de referênci
 
 ## Fase 3 · Extração e síntese
 
-Calibrar a extração com Munoz et al., um estudo de apoio e o caso RECPAD. O segundo revisor verifica as extrações e os respetivos localizadores. Fixar o dicionário após a calibração e registar alterações posteriores com data, motivo e impacto. A ausência de informação, a inaplicabilidade e uma opção de desenho ausente têm códigos próprios. Ver [modelo de extração](modelo-extracao-v1.0.md). [JBI, formulário de extração](https://jbi-global-wiki.refined.site/space/MANUAL/2051637250/10.2.9.1%2BDeveloping%2Bthe%2Bextraction%2Bform)
+Calibrar a extração com Munoz et al. e pelo menos um estudo de apoio, cobrindo tarefas e desenhos distintos. O segundo revisor verifica as extrações e os respetivos localizadores. Fixar o dicionário após a calibração e registar alterações posteriores com data, motivo e impacto. A ausência de informação, a inaplicabilidade e uma opção de desenho ausente têm códigos próprios. Ver [modelo de extração](modelo-extracao-v1.1.md). [JBI, formulário de extração](https://jbi-global-wiki.refined.site/space/MANUAL/2051637250/10.2.9.1%2BDeveloping%2Bthe%2Bextraction%2Bform)
 
 Mapear por **etapa × cardinalidade × desenho de avaliação**. Descrever resultados por unidade de análise, população de teste, verdade de referência, regime de candidatos, denominador e regra de empate. Usar contagens e síntese narrativa. Mostrar comparações numéricas dentro de um estudo ou entre protocolos equivalentes quando a equivalência puder ser demonstrada. Preservar valores e unidades originais. Uma taxa top-k com k variável por grupo tem significado diferente de uma taxa top-k com k fixo por movimento.
 
 Caracterizar limites de evidência por dimensão: proveniência e representatividade dos dados, construção dos negativos, risco de fuga de informação, cobertura de casos difíceis, avaliação fora da amostra, comparadores, incerteza e acesso a artefactos. Usar estes campos para delimitar as inferências. Sem pontuação global de qualidade ou meta-análise planeada.
 
-## Caso RECPAD
-
-O RECPAD é um caso fornecido pelo projeto. Mapear o seu protocolo na mesma grelha e assinalar a origem. Contabilizá-lo uma vez. Se for recuperado pelas pesquisas, preservar ambas as proveniências. O PDF local de Simões e Areias descreve 500 eventos sintéticos avaliados em oito cenários emparelhados, com 4 000 casos. Cada caso contém dez candidatos: um correto garantido, seis negativos naturais do gerador e três negativos difíceis controlados. Os candidatos permanecem fixos entre cenários do mesmo evento. As métricas são Unique Top-1, MRR com posição média em caso de empate e taxa de empate no primeiro lugar.
-
-Usar o caso para mostrar a diferença entre posição do candidato correto e identificação única. A unidade é o movimento com um conjunto de candidatos pré-construído. A cobertura de casos sem par, a recuperação do candidato certo, a atribuição global e o desempenho em dados reais não são medidos. Os cenários são dependentes dentro de cada evento. O efeito observado nas comissões bancárias depende da construção dos negativos no gerador. [Repositório RECPAD na revisão consultada](https://github.com/franciscoSimoes15/bank-reconciliation-benchmark/tree/b828606ecf018a223ab3c7638690684d18c06860)
-
 ## Manuscrito e controlo de versão
 
-Meta de 11 páginas de corpo, com mínimo de 10 páginas de manuscrito. Usar a síntese das tarefas, o mapa dos métodos, a comparação dos protocolos e o caso RECPAD como estrutura. Colocar as consultas completas, o dicionário e o detalhe da seleção em suplemento conforme o formato editorial.
+Meta de 11 páginas de corpo, com mínimo de 10 páginas de manuscrito. Organizar os resultados pela seleção das fontes, tarefas e cardinalidades, famílias de métodos e protocolos de avaliação. Discutir a comparabilidade, os limites da evidência e as lacunas da literatura. Colocar as consultas completas, o dicionário e o detalhe da seleção em suplemento conforme o formato editorial.
+
+O [anexo de desenvolvimento sobre o RECPAD](../../artigo/anexos/recpad.tex) contextualiza o trabalho anterior de Simões e Areias e fica fora da contagem do corpo. Se o benchmark surgir entre as fontes da revisão, aplicar-lhe os critérios gerais de elegibilidade, registar a relação de autoria e documentar a decisão antes de o contabilizar na síntese.
 
 | Versão | Data | Alteração |
 | --- | --- | --- |
 | 1.0 | 2026-11-20 | Âmbito fixado após piloto exploratório. Consultas, critérios, plano de seleção e modelo de extração definidos antes da triagem formal. |
+| 1.1 | 2026-11-20 | Centra o manuscrito na síntese da literatura e passa o RECPAD para um anexo de desenvolvimento. Retira o RECPAD da calibração obrigatória. |

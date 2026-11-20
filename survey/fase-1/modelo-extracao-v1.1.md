@@ -1,6 +1,6 @@
 # Modelo de seleção e extração
 
-**Versão 1.0 · Fases 2 e 3 do SI Article**
+**Versão 1.1 · Fases 2 e 3 do SI Article**
 
 Cada linha de seleção identifica um relatório. Cada linha de protocolo identifica uma configuração de avaliação com os mesmos dados, etapa, candidatos, regra de decisão e unidade. Cada linha de resultado identifica uma métrica para um método e um subconjunto. Ligar pelos identificadores. Usar listas separadas por barra vertical nos campos que admitem vários valores.
 
@@ -55,15 +55,15 @@ Registar `NR` para não reportado ou por confirmar com acesso disponível, `NA` 
 | Grupos e atribuição | Correspondência exata do grupo, cobertura de ligações, valor reconciliado e taxa de conflitos. Distinguir resultados ao nível de grupo e de ligação. |
 | Decisão e operação | Precisão entre decisões automáticas, cobertura automática, erros em casos sem par, tempo e trabalho manual. Indicar os denominadores e a validação. |
 
-## Exemplos preenchidos para calibração
+## Exemplo preenchido para calibração
 
-| Campo | RECPAD | Munoz et al. (2025) |
-| --- | --- | --- |
-| Etapa e unidade | Ordenação por movimento, com uma única correspondência correta por lista. | Predição de ligações e pós-processamento para sugerir ou identificar grupos. A exatidão exige as ligações completas da reconciliação. |
-| Candidatos e negativos | Dez por caso, incluindo a verdade garantida. Seis negativos naturais do gerador e três difíceis controlados. | Para avaliação, negativos correspondem a ligações ausentes no universo de nós do instante considerado. As estratégias de amostragem de negativos no treino variam por configuração. |
-| Desenho | 500 eventos sintéticos × oito cenários emparelhados. Desenvolvimento com seed 7 e avaliação com seeds 42–46. | Avaliação ao longo de 12 semanas, com resultados agregados e semanais. Registar separadamente todas as reconciliações e a análise 1:N. |
-| Resultado de exemplo | M4, Unique Top-1 de 79,80%, média por seed, DP 1,01 pontos percentuais. A verdade tem de ser o único máximo. Cinco seeds, 4 000 casos no total. | Exact match accuracy exige o conjunto completo. Para top-k predictive rate, k depende da verdade de referência de cada reconciliação. Não transpor a métrica para k fixo por movimento. |
-| Localização | PDF local, §§ 3.1 e 3.3 e tabela 1. O commit consultado está no protocolo. | Preprint editorial, §§ 3.1 e 4.5 e tabela 1. [Texto de Munoz et al.](https://www.newswise.com/pdf_docs/176364346984800_1-s2.0-S2405918825000224-main.pdf) |
+| Campo | Munoz et al. (2025) |
+| --- | --- |
+| Etapa e unidade | Predição de ligações e pós-processamento para sugerir ou identificar grupos. A exatidão exige as ligações completas da reconciliação. |
+| Candidatos e negativos | Para avaliação, negativos correspondem a ligações ausentes no universo de nós do instante considerado. As estratégias de amostragem de negativos no treino variam por configuração. |
+| Desenho | Avaliação ao longo de 12 semanas, com resultados agregados e semanais. Registar separadamente todas as reconciliações e a análise 1:N. |
+| Resultado de exemplo | Exact match accuracy exige o conjunto completo. Para top-k predictive rate, k depende da verdade de referência de cada reconciliação. Não transpor a métrica para k fixo por movimento. |
+| Localização | Preprint editorial, §§ 3.1 e 4.5 e tabela 1. [Texto de Munoz et al.](https://www.newswise.com/pdf_docs/176364346984800_1-s2.0-S2405918825000224-main.pdf) |
 
 ## Cabeçalhos para copiar
 
