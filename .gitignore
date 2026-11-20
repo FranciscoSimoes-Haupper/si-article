@@ -1,0 +1,12 @@
+# LaTeX build outputs
+/artigo/*.aux
+/artigo/*.bbl
+/artigo/*.blg
+/artigo/*.fdb_latexmk
+/artigo/*.fls
+/artigo/*.log
+/artigo/*.out
+/artigo/*.pdf
+/artigo/*.synctex.gz
+/artigo/*.toc
+/artigo/build/
