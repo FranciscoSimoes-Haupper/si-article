@@ -10,3 +10,8 @@
 /artigo/*.synctex.gz
 /artigo/*.toc
 /artigo/build/
+
+# Painel local de pesquisa
+/painel/dados/
+/painel/web/dist/
+/painel/web/node_modules/
