@@ -1,8 +1,9 @@
 import {
   Archive, BookOpen, ChevronDown, Database, FileText, GitBranch, Layers3, Link2, ListFilter,
-  LoaderCircle, Play, Search,
+  LoaderCircle, Play, ScanText, Search,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AnalysisMethod } from "./AnalysisMethod";
 import { errorCode, getJSON, type Catalog, type DocumentID, type Query, type QueryID, type Summary } from "./api";
 import { CopyButton, Loading } from "./controls";
 import { DocumentLinks, Documents } from "./Documents";
@@ -11,6 +12,7 @@ import { date, getTranslationWithParams, issueLabel, number, queryDescriptions, 
 
 const navigation = [
   { id: "queries", label: "Queries", icon: Search },
+  { id: "method", label: "AnalysisMethod", icon: ScanText },
   { id: "documents", label: "Documents", icon: BookOpen },
   { id: "history", label: "History", icon: Archive },
 ] as const;
@@ -133,6 +135,7 @@ export function App() {
             <div>
               <h1>{t(section === "queries" ? "DashboardTitle" : selectedNav.label)}</h1>
               {section === "queries" && <p>{t("DashboardDescription")}</p>}
+              {section === "method" && <p>{t("MethodDescription")}</p>}
             </div>
             {catalog?.article_available && (
               <a className="button button-secondary article-link" href="/api/article" target="_blank" rel="noreferrer">
@@ -141,7 +144,7 @@ export function App() {
             )}
           </div>
           {error && <p className="notice" role="alert">{issueLabel(error)}</p>}
-          {!catalog && (error
+          {!catalog && section !== "method" && (error
             ? <button type="button" className="button button-secondary" onClick={() => window.location.reload()}>{t("Retry")}</button>
             : <Loading />)}
           {catalog && section === "queries" && (
@@ -168,6 +171,7 @@ export function App() {
               </aside>
             </div>
           )}
+          {section === "method" && <AnalysisMethod onDocument={openDocument} />}
           {catalog && section === "documents" &&
             <Documents key={document} documents={catalog.documents} id={document} onSelect={openDocument} />}
           {catalog && section === "history" && <History runs={runs} selection={selection} onSelect={openResults} onBack={() => setSection("queries")} />}

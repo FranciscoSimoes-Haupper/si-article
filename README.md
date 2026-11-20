@@ -13,7 +13,7 @@ Guardar os registos de triagem da fase 2 e as extrações da fase 3 em novas pas
 
 ## Painel de pesquisa
 
-O painel local em React e Go apresenta o protocolo, as consultas, o piloto e o modelo de extração. Permite executar as consultas A, B e R do OpenAlex, filtrar os resultados e descarregar cada execução em JSON.
+O painel local em React e Go apresenta o protocolo, as consultas, o piloto e o modelo de extração. Permite executar as consultas A, B e R do OpenAlex, filtrar os resultados e descarregar cada execução em JSON. O menu **Método de análise** guia a triagem, a decisão em texto integral e o registo dos motivos.
 
 Com Go 1.25 ou superior e Node.js 22.12 ou superior, executar na raiz do repositório:
 
