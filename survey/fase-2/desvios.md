@@ -1,0 +1,10 @@
+# Desvios ao protocolo v1.0
+
+| ID | Data (Lisboa) | Desvio | Impacto |
+| --- | --- | --- | --- |
+| D01 | 2026-11-28 | Registado antes da triagem. Esta execução tem um revisor. Não se aplica a calibração entre dois revisores nem o limiar de concordância de 75%. | Todas as decisões desta execução ficam em R1. R2 fica vazio. Nenhuma decisão tem verificação independente. |
+| D02 | 2026-11-28 | Scopus e Web of Science Core Collection exigiram acesso. O RCAAP não disponibilizou um formulário de pesquisa funcional nesta sessão. | Sem contagens nativas para estas bases. As consultas previstas e o estado de acesso constam do registo. A pesquisa web por domínio RCAAP foi complementar. |
+| D03 | 2026-11-28 | Limites HTTP 429 do OpenAlex. O intervalo 201–400 de A foi exportado em dois pedidos de 100 resultados, usando o mesmo filtro e a mesma ordenação. | Exportação A completa com 1 070 IDs distintos. O espelho de R e a recuperação de metadados do piloto ficam no arquivo técnico. |
+| D04 | 2026-11-28 | O revisor usou regras de encaminhamento na triagem inicial, aplicadas aos títulos, resumos disponíveis e tipos documentais. Depois examinou os casos encaminhados e reviu uma amostra de 36 exclusões. | Este método pode omitir registos com terminologia imprevista ou metadados incompletos. A verificação no mesmo exercício recuperou três candidatos da amostra. Não houve validação independente. |
+| D05 | 2026-11-28 | A expansão de citações usou a lista de referências indexadas no OpenAlex e inspeção dirigida de bibliografias. Alguns textos não tinham ID, tinham referências não indexadas ou não estavam acessíveis. | As rondas de citações têm cobertura parcial. O registo preserva os IDs de partida, os lotes consultados e as ligações recuperadas. O RECPAD e o BenchRec entram pela origem documental. |
+| D06 | 2026-11-28 | Adicionaram-se pesquisas web dirigidas na sequência do mapa de revisões e para recuperar relatórios mal indexados. | Os registos efetivamente selecionados estão identificados como descoberta complementar. O motor web não forneceu um total de universo auditável. |

@@ -2,14 +2,13 @@
 
 Revisão de âmbito sobre métodos e protocolos de avaliação do emparelhamento entre movimentos bancários e registos contabilísticos. A meta é 11 páginas de corpo, com um mínimo de 10 páginas de manuscrito.
 
-## Pesquisa
+## Fases da revisão
 
-- [Protocolo v1.1](survey/fase-1/protocolo-v1.1.md)
-- [Consultas por fonte](survey/fase-1/consultas-v1.0.md)
-- [Pesquisa-piloto e mapa de revisões](survey/fase-1/piloto-v1.0.md)
-- [Modelo de seleção e extração](survey/fase-1/modelo-extracao-v1.1.md)
-
-Guardar os registos de triagem da fase 2 e as extrações da fase 3 em novas pastas de `survey/`, com origem, data e versão.
+| Fase | Estado | Entrega |
+| --- | --- | --- |
+| [1 · Protocolo e piloto](survey/fase-1/README.md) | Concluída em 20 de novembro de 2026 | Protocolo v1.1, consultas, pesquisa-piloto e modelo de extração. |
+| [2 · Pesquisa e seleção](survey/fase-2/README.md) | Concluída em 28 de novembro de 2026 para as fontes acessíveis | Execução segundo a v1.0, com 92 estudos no corpus, decisões de triagem, contagens PRISMA e desvios documentados. |
+| [3 · Extração e síntese](survey/fase-3/README.md) | Planeada | Calibração, extração por estudo e síntese dos protocolos de avaliação. |
 
 ## Painel de pesquisa
 
