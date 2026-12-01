@@ -1,6 +1,6 @@
 # Revisão metodológica da fase 3
 
-**28 de novembro de 2026.** O projeto forneceu dois pareceres assistidos por IA, a pedido de um coautor do RECPAD. O extrator cotejou as observações com os textos integrais, os notebooks disponíveis e o histórico Git. O segundo parecer confirmou a codificação de Munoz e Foxcroft e a exclusão do FinRCA-Bench. Concordou com a classificação técnica do RECPAD e questionou a sua via de entrada. Os campos `verificado_por` continuam `PENDENTE` até à verificação humana independente.
+**28 de novembro de 2026.** O Claude (Anthropic) elaborou dois pareceres de revisão metodológica a pedido de Francisco Simões, autor da revisão e coautor do RECPAD. O Codex cotejou as observações com os textos integrais, os notebooks disponíveis e o histórico Git. No segundo parecer, o Claude concordou com a codificação de Munoz e Foxcroft, a exclusão do FinRCA-Bench e a classificação técnica do RECPAD. Questionou a via de entrada do RECPAD. Os campos `verificado_por` continuam `PENDENTE` até à verificação humana independente.
 
 ## Munoz et al. (2025)
 
@@ -22,7 +22,7 @@
 ## RECPAD e emenda do protocolo
 
 - A v1.0 está no commit `1f975ec`, de 20 de novembro de 2026 às 11:25 em Lisboa. A emenda v1.1 está no commit `c295662`, do mesmo dia às 12:07. Os critérios gerais de elegibilidade e a secção de fontes e execução são idênticos nas duas versões. A emenda centrou o manuscrito na síntese da literatura, passou o RECPAD para anexo e retirou-o da calibração obrigatória. A fase 2 foi executada a 28 de novembro com a v1.0 e contou o RECPAD como fonte do projeto.
-- O segundo parecer confirmou a classificação técnica como ranking 1:1 com verdade garantida e condicionou a contagem à via de entrada. A v1.1 prevê que o caso seja avaliado para inclusão se surgir entre as fontes da revisão. Como a única via documentada foi `PROJETO` e a equipa inclui um coautor, a fase 3 revê a inclusão provisória e reserva o caso para o anexo. Os valores e o diagnóstico pós-hoc estão acessíveis pelo mesmo ID. A alteração retira uma avaliação e 80 linhas de resultados dos grupos de síntese. A sensibilidade por via de citações continua documentada. Falta a verificação humana sem autoria no RECPAD.
+- O segundo parecer confirmou a classificação técnica como ranking 1:1 com verdade garantida e condicionou a contagem à via de entrada. A v1.1 prevê que o caso seja avaliado para inclusão se surgir entre as fontes da revisão. Como a única via documentada foi `PROJETO` e o autor da revisão é coautor do estudo, a fase 3 revê a inclusão provisória e reserva o caso para o anexo. Os valores e o diagnóstico pós-hoc estão acessíveis pelo mesmo ID. A alteração retira uma avaliação e 80 linhas de resultados dos grupos de síntese. A sensibilidade por via de citações continua documentada. Falta a verificação humana sem autoria no RECPAD.
 
 [Emenda v1.1 no Git](https://github.com/FranciscoSimoes-Haupper/si-article/commit/c2956620af3c18298805caa4f981cedd1f917cc6) · [Registo da fase 2](../fase-2/README.md) · [Decisão RECPAD](decisao-recpad.md)
 
@@ -38,7 +38,7 @@ A fase 3 sinaliza a exclusão separadamente da categoria e da nota de triagem v1
 
 ## Recuperação complementar de textos integrais
 
-O parecer sobre os 12 relatórios recuperados foi produzido por IA. As decisões do extrator e os localizadores atualizados estão no [registo da recuperação](README.md#recuperação-complementar-de-textos-integrais). A verificação humana independente continua `PENDENTE`. O lote conserva nove relatórios principais de apoio metodológico, dois complementares e uma exclusão.
+O Claude elaborou o parecer sobre os 12 relatórios recuperados. As decisões registadas após o parecer e os localizadores atualizados estão no [registo da recuperação](README.md#recuperação-complementar-de-textos-integrais). A verificação humana independente continua `PENDENTE`. O lote conserva nove relatórios principais de apoio metodológico, dois complementares e uma exclusão.
 
 ### Decisões e limites de extração
 
@@ -57,4 +57,25 @@ O parecer sobre os 12 relatórios recuperados foi produzido por IA. As decisões
 | [`SI-R-883517AE7730` · ExpBlock, PVLDB 2023](https://www.vldb.org/pvldb/vol16/p2783-karapiperis.pdf) | Texto integral recuperado. `APOIO` para a comparação de cobertura, precisão e tempo em geração de candidatos em fluxo. Partilha NCVR e DBLP perturbados com DynaHash. A relação entre experiências fica por resolver. |
 | [`SI-R-00B27FE14B0F` · Suite, TKDE 2024](https://doi.org/10.1109/TKDE.2024.3361022) | Texto integral por recuperar. Relação experimental com ExpBlock e DynaHash por confirmar. |
 
-As reavaliações acima usam os IDs originais. As exclusões em título e resumo de GSM na PVLDB e TREATS pertencem à execução histórica da fase 2. A inclusão na síntese requer resolver as relações e extrair os protocolos aplicáveis na fase 3.
+As reavaliações acima usam os IDs originais. As exclusões em título e resumo de GSM na PVLDB e TREATS pertencem à execução histórica da fase 2. As relações já confirmadas constam do [registo de estudos](estudos.tsv).
+
+### Integração da recuperação complementar
+
+- **SMBench.** Extraíram-se as tabelas 3 e 4. Na tabela 4, as linhas identificam o filtro de teste e as colunas o filtro de treino. Em D3, o contraste entre os protocolos `-P-CROSS-D3-DB-KJ` e `-P-CROSS-D3-KJ-KJ` conserva os candidatos de teste. O Random Splitter constrói candidatos a partir da referência. [Astappiev et al., §§3.4 e 4.3](https://doi.org/10.1016/j.is.2026.102711)
+- **X-TREATS.** Extraíram-se os quatro valores de k para cada um dos quatro conjuntos de dados e as duas variantes. A tabela 3 apresenta precisão de 0,90 para ambos os braços em Walmart–Amazon a k=10. A fonte reporta p>0,05 para a comparação. A equivalência entre variantes fica por avaliar. O artigo TREATS está registado como antecedente. [Araújo et al., §5.3](https://doi.org/10.1016/j.ins.2026.123801)
+- **Vo et al.** No esquema A, a tabela 6 indica precisão de 96,97% para o ensemble e o resumo e a discussão indicam 94,85%. Guardaram-se os valores com localizadores distintos. Mantêm-se as reservas sobre o esquema B. [Vo et al., resumo, §3 e tabela 6](https://www.sciencedirect.com/science/article/pii/S1532046419301388)
+- **GSM e JedAI.** Cada reprodução foi ligada ao estudo principal. A reprodução do GSM acrescenta, por exemplo, precisão de 0,045 a 0,090 em cinco execuções da poda DP no conjunto D5. As configurações de reprodução de JedAI identificam os valores corrigidos e os tempos por plataforma. [Reprodução do GSM, §4.4](https://www.sciencedirect.com/science/article/pii/S0306437926001031) · [Reprodução do JedAI, tabelas 8–9](https://helios2.mi.parisdescartes.fr/~themisp/publications/is21-jedaiRepro.pdf)
+
+## Fecho dos resultados principais diretos
+
+**1 de dezembro de 2026.** Foram cotejados os sete estudos diretos com extração iniciada. Entraram um protocolo e 74 linhas de resultados. `EXTRAÍDO` indica cobertura dos resultados principais para as perguntas da revisão. Mantêm-se os limites de interpretação e a verificação humana independente em `PENDENTE`.
+
+| Estudo | Conferência |
+| --- | --- |
+| Sharma (`SI-E-CF7771C2E89C`) | A tabela II distingue número de exceções e p99 por braço. A tabela III compara os pontos selecionados com zero quebras espúrias em tráfego com falhas. Os IC da média usam bootstrap por caso. O ponto é selecionado no cenário avaliado. |
+| Soni e Jain (`SI-E-9423884B7750`) | A tabela 6 identifica 1 000 linhas limpas manualmente, 8 500 automaticamente e 500 com o job por iniciar no primeiro lote. Os tempos são 6 h para 10 000 linhas e 12 h para 20 000. As tabelas 7–8 identificam a conta GL como alvo supervisionado. |
+| ReconForge (`SI-E-9A7CFE25A963`) | A tabela 3 foi extraída por classe e condição de inferência. A tabela 4 inclui políticas triviais e o oráculo que gerou os rótulos. Estes diagnósticos pertencem à semente 777 de desenvolvimento. |
+| Comparação operacional (`SI-E-5A4FD4B43548`) | O resumo e a secção 3 apresentam valores diferentes para taxa de erro, duração e conformidade, sem explicar a ligação entre as populações. Mantiveram-se os valores da secção 3 como indicadores reportados e assinalou-se a divergência. |
+| Jamithireddy (`SI-E-E9652C2B8FF5`) | Os dois subfluxos da tabela 3 têm volume e taxa de exceções próprios. Os resultados agregados incluem validações de razão e estornos, pelo que a precisão global não comprova desempenho do subfluxo bancário. |
+| Thatikonda (`SI-E-E120E100B3FA`) | As tabelas 4–5 e §5.2 documentam simulação, ablações e sensibilidade ao limiar. A amostra sintética representa operações O2C. Os resultados não isolam o emparelhamento banco–contabilidade. |
+| Gondi et al. (`SI-E-4B4A7626E0DF`) | A secção 5.1 menciona 24 milhões de linhas no conjunto descrito. O número efetivo de unidades por indicador e a produção da referência ficam NR. O valor de 68,4% das regras é o comparador declarado da taxa de automatização, com paridade de casos por confirmar. |

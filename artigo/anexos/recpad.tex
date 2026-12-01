@@ -1,9 +1,7 @@
-Francisco Simões and Cristiana Areias evaluated candidate ranking in
-synthetic bank reconciliation at RECPAD \cite{simoes2026}. The project
-supplied the report. Given its provenance and the authorship connection,
-it appears here as an illustrative case outside the synthesis counts.
-It evaluates 1:1 ranking with the true candidate guaranteed to appear
-in each list.
+The RECPAD study evaluated candidate ranking in synthetic bank
+reconciliation \cite{simoes2026}. This illustrative case is presented
+outside the synthesis counts. It evaluates 1:1 ranking with the true
+candidate guaranteed to appear in each list.
 
 \paragraph{Design}
 The benchmark generates 500 events across five seeds, with eight
@@ -16,7 +14,18 @@ uses the average position for ties. Unique top-1 requires the true
 candidate to be the only one with the highest score. The top-tie rate
 counts any tie at that score.
 
-\begin{table}[!t]
+\paragraph{Reproduction}
+The reproduction used the frozen experiment from the archived publication
+revision \texttt{1ec98d3} on Python 3.12.3, with the archived configuration
+and evaluation seeds 42--46 \cite{recpadArchive2026}. A clean detached
+checkout regenerated the five seed datasets, the combined benchmark,
+per-case and aggregate metrics, and the report. The generated JSONL
+matched the archived bytes. The metric tables and report matched after
+normalizing line endings. The post hoc diagnostic tables also matched.
+The supplementary verification record provides the full commit hash,
+environment, and artifact comparisons.
+
+\begin{table}[!b]
 \caption{Ranking Results With Fixed Candidate Lists}
 \label{tab:recpad}
 \centering
@@ -31,12 +40,15 @@ Top-tie rate & 1.23\% & 14.18\% & $+12.95$ pp \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
-\raggedright\footnotesize pp denotes percentage points.
+\raggedright\footnotesize Each value is the mean across five seeds
+after pooling scenarios within each seed. pp denotes percentage points.
 \end{table}
 
 \paragraph{Interpretation}
-M4-D removes the description and keeps the other fields and candidate
-lists fixed. Table~\ref{tab:recpad} shows a small increase in MRR
+M4 scores available fields with field-specific similarities and
+averages their contributions. M4-D removes the description and keeps
+the other fields and candidate lists fixed.
+Table~\ref{tab:recpad} shows a small increase in MRR
 alongside a drop in unique top-1 hits and more ties at the highest
 score. A post hoc analysis locates the difference. In all 84 bank-fee
 events, a hard negative shares the true candidate's amount and date
@@ -60,5 +72,5 @@ coverage, rejection of transactions without a counterpart, and
 global assignment require their own populations and evaluation
 outputs. The contrasts are descriptive. Seeds reflect variation in
 the generator, and paired scenarios for the same event are dependent.
-The archived revision cited for the study contains code, data, and
-the diagnostic analysis by transaction type.
+The experiment was generated without field data. Its reproduction
+establishes repeatability under the archived synthetic design.

@@ -1,6 +1,6 @@
 # Calibração da extração v1.1
 
-**28 de novembro de 2026.** Extração inicial pelo Codex a partir dos textos integrais. Um parecer assistido por IA fornecido pelo projeto cotejou a extração. A verificação humana independente continua **pendente**, incluindo a decisão RECPAD. Concordância entre revisores por medir. [Registo da revisão](revisao-metodologica.md)
+**28 de novembro de 2026.** Extração inicial pelo Codex a partir dos textos integrais e revisão metodológica pelo Claude (Anthropic). A verificação humana independente continua **pendente**, incluindo a decisão RECPAD. A concordância entre revisores humanos está por medir. [Registo da revisão](revisao-metodologica.md)
 
 | Estudo | Texto, localizadores e controlo |
 | --- | --- |

@@ -1,16 +1,18 @@
 # Fase 3 · Extração e síntese
 
-**Estado em 28 de novembro de 2026. Em curso, com entrega provisória para a fase 4.** Entrada de 92 estudos, 20 diretos e 72 de apoio, a partir de 95 relatórios. A seleção e as contagens históricas estão na [fase 2](../fase-2/README.md). Esta fase usa o [protocolo v1.1](../fase-1/protocolo-v1.1.md#fase-3--extração-e-síntese) e o [modelo de extração v1.1](../fase-1/modelo-extracao-v1.1.md).
+**Estado em 1 de dezembro de 2026. Em curso, com entrega provisória para a fase 4.** Entrada de 92 estudos, 20 diretos e 72 de apoio, a partir de 95 relatórios. A seleção e as contagens históricas estão na [fase 2](../fase-2/README.md). Esta fase usa o [protocolo v1.1](../fase-1/protocolo-v1.1.md#fase-3--extração-e-síntese) e o [modelo de extração v1.1](../fase-1/modelo-extracao-v1.1.md).
 
-O conjunto provisório da fase 3 tem **90 estudos para síntese** (18 diretos e 72 de apoio). O FinRCA-Bench foi excluído por `TAREFA_CONTEXTO`. O RECPAD fica como caso ilustrativo para o anexo devido à proveniência exclusiva `PROJETO`.
+O conjunto inicial da fase 3 tinha **90 estudos para síntese** (18 diretos e 72 de apoio). O FinRCA-Bench foi excluído por `TAREFA_CONTEXTO`. O RECPAD fica como caso ilustrativo para o anexo devido à proveniência exclusiva `PROJETO`. Foram entretanto integrados nove estudos de apoio recuperados posteriormente. O conjunto atual tem **99 estudos**.
 
-A extração para a síntese abrange **32 estudos** (18 diretos e 14 de apoio), **1 070 linhas de protocolo** e **31 972 linhas de resultados**. Os ficheiros de protocolos e resultados guardam também o RECPAD, com um protocolo e 80 linhas. As linhas de protocolo da síntese incluem três descrições agregadas de famílias. Papadakis et al. contribuem com 739 configurações do mesmo estudo. Faltam a extração de 58 estudos de apoio, a desagregação de experiências já mapeadas e a verificação humana independente.
+A extração para a síntese abrange **65 estudos** (18 diretos e 47 de apoio), **1 334 linhas de protocolo** e **34 532 linhas de resultados**. A cobertura inclui protocolos sem valores e extrações parciais. Os ficheiros de protocolos e resultados guardam também o RECPAD, com um protocolo e 80 linhas. Papadakis et al. contribuem com 739 configurações do mesmo estudo. Faltam iniciar a extração de 34 estudos de apoio, completar experiências já mapeadas e concluir a verificação humana independente.
+
+Em 1 de dezembro de 2026, foram conferidos os resultados principais dos sete estudos diretos antes assinalados como parciais. Foram também iniciadas 24 extrações de apoio do conjunto inicial e aprofundadas seis já existentes. O [registo metodológico](revisao-metodologica.md#fecho-dos-resultados-principais-diretos) documenta as linhas acrescentadas e as limitações de cada fonte.
 
 | Ficheiro | Conteúdo |
 | --- | --- |
 | [Decisão RECPAD](decisao-recpad.md) | Classificação técnica, proveniência, autoria e uso no anexo. |
 | [Calibração](calibracao.md) | Texto integral, localizadores, decisões e verificação independente. |
-| [Revisão metodológica](revisao-metodologica.md) | Auditoria assistida por IA, correções, decisão FinRCA e histórico da emenda v1.1. |
+| [Revisão metodológica](revisao-metodologica.md) | Pareceres do Claude, correções, decisão FinRCA e histórico da emenda v1.1. |
 | [Estudos](estudos.tsv) | Todos os IDs do corpus e o estado da extração. O mapa indicativo por etapa e os campos da triagem mantêm a origem explícita. |
 | [Protocolos](protocolos.tsv) | Matriz com dados, referência, candidatos, negativos, partição, empates e artefactos. |
 | [Resultados](resultados.tsv) | Uma linha por protocolo, métrica, método e população. Inclui unidade, escala, denominador, incerteza e localização. |
@@ -28,13 +30,13 @@ A extração para a síntese abrange **32 estudos** (18 diretos e 14 de apoio), 
 - Os grupos de síntese e as respetivas contagens usam as categorias `DIRETA` e `APOIO` da fase 3. Os resultados herdam a categoria do respetivo `protocolo_id`. O código `CASO_ILUSTRATIVO` identifica o RECPAD nos ficheiros de estudo e protocolo. A sensibilidade à descoberta por citações é descrita na síntese.
 - A síntese numérica usa comparações internas com população, unidade, regra de agregação e denominador comuns, ou intervenções que alteram um componente explícito do desenho. Quando essa equivalência não é estabelecida, a evidência suporta descrição de desenho.
 
-A extração refere-se a `main` no commit `b317c4d`. As correções e resultados posteriores à triagem ficam nesta pasta. O estado da fase 2 continua a ser a referência para o fluxo PRISMA da execução v1.0.
+Os resultados da triagem de referência estão em `main` no commit `b317c4d`. As correções e os resultados da extração ficam nesta pasta. O estado da fase 2 continua a ser a referência para o fluxo PRISMA da execução v1.0.
 
 ## Recuperação complementar de textos integrais
 
 Em 28 de novembro de 2026, o ScienceDirect reconheceu o acesso institucional do Politécnico de Coimbra. Entre os 170 relatórios [por recuperar na fase 2](../fase-2/textos-nao-recuperados.tsv), 12 têm ligação identificada ao ScienceDirect pelo DOI ou pelos redirecionamentos registados. Foram consultados **os 12 textos integrais**, dez em HTML na editora e dois em PDF no sítio de Themis Palpanas. Nas primeiras consultas, a editora apresentou verificações humanas e erros de carregamento.
 
-A triagem complementar pela v1.1 encontrou **nove relatórios principais elegíveis como apoio metodológico**, dois relatórios complementares e uma exclusão. Um [parecer assistido por IA](revisao-metodologica.md#recuperação-complementar-de-textos-integrais) afinou as decisões e levou à reavaliação de relatórios associados. A verificação humana independente está `PENDENTE`. A integração nas matrizes da fase 3 fica pendente da verificação de sobreposição de experiências com o corpus e da extração. Os IDs e as contagens históricas da fase 2 permanecem na execução original.
+A triagem complementar pela v1.1 encontrou **nove relatórios principais elegíveis como apoio metodológico**, dois relatórios complementares e uma exclusão. Um parecer do Claude levou à reavaliação de relatórios associados. Os nove estudos têm protocolos e resultados na matriz. Os relatórios de reprodução do JedAI e do GSM acrescentam resultados aos respetivos estudos. A verificação humana independente está `PENDENTE`. Os IDs e as contagens históricas da fase 2 permanecem na execução original. [Parecer e integração](revisao-metodologica.md#integração-da-recuperação-complementar)
 
 | Relatório | Decisão | Localizador e condição de transferência |
 | --- | --- | --- |
