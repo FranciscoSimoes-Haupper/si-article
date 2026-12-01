@@ -1,53 +1,715 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass{ieeeaccess}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[portuguese]{babel}
-\usepackage[margin=3cm]{geometry}
-\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs,tabularx}
+\usepackage{needspace}
+\usepackage{xurl}
 
-\title{Métodos e protocolos de avaliação do emparelhamento na reconciliação bancária}
-\author{}
-\date{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 \begin{document}
+\history{Draft for author review, November 29, 2026.}
+\doi{Pending}
+\vol{--}
+\year{--}
+\title{Evaluating Transaction Matching in Bank Reconciliation: A Scoping Review}
+% Add the confirmed author list, affiliations, and corresponding author here.
+\author{}
+\markboth{Evaluating Transaction Matching in Bank Reconciliation}
+         {Evaluating Transaction Matching in Bank Reconciliation}
+
+\begin{abstract}
+This scoping review maps the tasks, methods, and protocols used to
+evaluate matching between bank transactions and accounting records.
+A versioned protocol guided the OpenAlex searches, supplementary
+searches, and screening by one reviewer. The synthesis groups
+evaluations by matching stage, cardinality, and evaluation design.
+In the original search, 170 of 340 reports sought were retrieved and
+assessed. The initial selection identified 92 studies. Two scope
+decisions yielded a provisional synthesis set of 90 studies, comprising
+18 studies on financial matching and 72 on related evaluation methods.
+The current synthesis draws on data extracted from 32 studies.
+Evaluation units and denominators differ across candidate filtering,
+pair classification, assignment, and reconciliation decisions. The
+composition of negative pairs changes the interpretation of metrics,
+and the same study can report different denominators for automated
+coverage. A valid comparison requires agreement on the population,
+reference standard, candidates, and output being evaluated. Further
+extraction and independent verification are needed to establish the
+extent of these findings.
+\end{abstract}
+
+\begin{keywords}
+Bank reconciliation, benchmarking, evaluation protocols, record linkage,
+scoping review, transaction matching
+\end{keywords}
+\titlepgskip=-21pt
 \maketitle
 
-% Inserir o ambiente abstract após concluir a seleção e a síntese.
+\section{Introduction}\label{sec:intro}
 
-\section{Introdução}
-Esta revisão de âmbito investiga como se avalia o emparelhamento entre
-movimentos bancários e registos contabilísticos. O objetivo é mapear as tarefas,
-as cardinalidades, os métodos e as conclusões que os protocolos permitem
-sustentar.
+\PARstart{B}{ank} reconciliation links statement transactions to invoices,
+receivables, ledger entries, or other accounting items. One payment may
+settle an invoice, be allocated across several items, or complete a
+settlement. Differences in dates, truncated references, identical
+amounts, and missing data can make the match ambiguous. A system may
+recommend a match, accept it for posting, or send it for review.
 
-\section{Métodos}
-A condução segue a metodologia de revisões de âmbito do JBI
-\cite{peters2020}. O reporte segue a lista PRISMA-ScR \cite{tricco2018}.
-% Completar com a execução, os desvios ao protocolo e as decisões de triagem.
+Each output calls for a distinct evaluation. Two payments can both rank
+the same invoice first. Assignment must then resolve the conflict left
+by the local scores. In a group reconciliation, recovering some of the
+correct links can still leave the payment unreconciled.
 
-\section{Resultados}
-\subsection{Seleção dos estudos}
-% Inserir o fluxograma e os motivos de exclusão.
+Our exploratory search identified work on automating the matching of
+bank statements to invoices and on general ledger reconciliation.
+The former addresses efficiency and automation tools. The latter covers
+a broader accounting domain. Available text for these works allowed
+comparison only of their stated scope \cite{protasowicki2023,benmalek2026}.
+Research on entity resolution provides methods and a vocabulary for
+distinguishing candidate generation, scoring, classification, and
+clustering \cite{christophides2020,fellegi1969}. This survey examines how
+those distinctions apply to the evaluation of links between bank and
+accounting records and identifies which evaluation designs can transfer
+from other domains. Recent evaluations include graph-based predictions
+of reconciliation groups and automated posting after a matching decision
+\cite{munoz2025,ghory2026}. These outputs make it important to identify the
+stage, unit, and denominator behind each reported result.
 
-\subsection{Tarefas e cardinalidades}
-% Preencher a partir das extrações verificadas.
+The contribution is a map of evaluation protocols by stage, cardinality,
+and design. A scoping review can characterize differences among these
+protocols and identify questions that remain open \cite{peters2020}.
 
-\subsection{Métodos de emparelhamento}
-% Mapear as famílias de métodos e os comparadores por tarefa.
+\begin{description}
+  \setlength{\itemsep}{0pt}
+  \setlength{\parsep}{0pt}
+  \item[Q1.] Which stages, outputs, and cardinalities are evaluated?
+    (Section~\ref{sec:taxonomia})
+  \item[Q2.] Which method families and comparators are used for each
+    task? (Section~\ref{sec:metodos-avaliados})
+  \item[Q3.] What conclusions do the data sources, reference standards,
+    and metrics support? (Section~\ref{sec:protocolos-avaliacao})
+\end{description}
 
-\subsection{Protocolos de avaliação}
-% Sintetizar candidatos, referência, partições, métricas e denominadores.
+\section{Methods}\label{sec:metodos}
 
-\section{Discussão}
-% Interpretar a comparabilidade, a transferibilidade e as lacunas da evidência.
+\subsection{Protocol and Eligibility}
 
-\section{Conclusão}
-% Redigir após fechar a síntese.
+The review follows the Joanna Briggs Institute (JBI) guidance for scoping
+reviews. Reporting follows the Preferred Reporting Items for Systematic
+Reviews and Meta-Analyses extension for Scoping Reviews (PRISMA-ScR)
+and the applicable items of its literature-search extension (PRISMA-S)
+\cite{peters2020,tricco2018,rethlefsen2021}. The protocol was versioned
+in the project repository on November 20, 2026. Searching and screening
+used version 1.0. Version 1.1 governed data extraction, retained the
+general eligibility criteria, and moved the project's prior work on
+the Portuguese Conference on Pattern Recognition (RECPAD) benchmark
+to an appendix. Section~\ref{sec:selecao} explains how that report
+entered the review.
 
-\bibliographystyle{plain}
+The scope follows the population, concept, and context framework.
+The population comprises bank statement entries or observed payments
+and possible counterpart records in a general ledger, subledger, invoice,
+invoice line, or open item. The concept covers candidate generation,
+ranking, pair classification, assignment, and decisions, including human
+review. The context is organizational bank reconciliation and the
+application of payments to accounting records, across sectors and regions.
+
+Direct evidence requires an empirical evaluation of a matching stage
+involving financial records on both sides, or a benchmark with a
+reference standard and evaluation procedure for that setting. For
+payment-to-invoice matching, the payment must be independently observed
+as a bank transaction, settlement, or payment record. Methodological
+evidence includes record linkage or entity resolution experiments and
+evaluation proposals. For each contribution, we record the evaluation
+unit, the design decision that can transfer, and the condition for
+applying it to bank reconciliation.
+
+Eligible sources included journal and conference articles, theses,
+preprints, and technical reports with auditable methods, in English,
+Portuguese, Spanish, or French, through November 20, 2026, with no
+lower date limit. Balance reconciliation, account coding, fraud
+detection, payment prediction, and invoice deduplication were outside
+scope when the evaluation covered only those tasks. Related reviews
+provided context and starting points for citation searches. Code and
+datasets were linked to the studies they document.
+
+\subsection{Search and Screening}
+
+Two primary OpenAlex queries were run on November 28, 2026. Query A
+combined bank reconciliation and payment-to-invoice terms with matching
+and evaluation terms. Query B targeted methods, benchmarks, and
+evaluation protocols in record linkage. Query R targeted related
+reviews to support supplementary searches. The exploratory search
+refined terms in four languages and checked retrieval of known studies.
+The queries, filters, exports, and search logs are documented in the
+supplementary materials.
+
+In the formal search, queries A and B yielded 1,070 and 193 records,
+respectively. Backward and forward citation searches began from
+reference sources. Targeted web searches supported full-text retrieval
+and coverage of local terminology. Scopus and Web of Science required
+access that was unavailable. The Portuguese Open Access Scientific
+Repository (RCAAP) lacked a working search interface during the session.
+A web search limited to the RCAAP domain provided partial coverage.
+These three access limitations were recorded as deviations.
+
+Records were consolidated by digital object identifier (DOI) or other
+persistent identifier, then by title, authorship, and year when needed.
+Related versions share a study identifier. One reviewer screened
+titles, abstracts, and document types, assessed retrieved full texts,
+and revisited 36 initial exclusions. Three of those records were sent
+for further assessment. Reports without full texts were recorded as
+unretrieved. Each full-text exclusion has one primary reason.
+
+\subsection{Data Extraction and Synthesis}
+
+Calibration used the full texts of Munoz et al. and Foxcroft et al.
+\cite{munoz2025,foxcroft2024}. The former helped distinguish group-level
+metrics from partial link coverage. The latter helped clarify pair
+denominators and the effects of the negative-to-positive ratio. The
+cross-check used tables, figures, and notebooks. Independent human
+verification is pending.
+
+Each protocol records an evaluation configuration, which can vary by
+dataset, negatives, or decision rule. Its identifier links strata,
+methods, and metrics to the reference standard, candidates, data split,
+tuning, tie handling, denominators, and available code and data.
+Unreported or unconfirmed details were flagged during extraction.
+
+The synthesis groups evaluations by stage, evaluated cardinality,
+and design. It distinguishes the underlying cardinality, constraints
+imposed by a method, and the cardinality that a metric can observe.
+Numerical comparisons use equivalent protocols or experiments that
+vary an identifiable design component. Financial matching studies
+inform bank reconciliation practices and outcomes. Methodological
+studies show how evaluation properties change under stated conditions
+for transfer. Differences among protocols and partial extraction
+motivated a descriptive synthesis.
+
+\section{Results}\label{sec:resultados}
+
+\subsection{Study Selection and Extraction Coverage}\label{sec:selecao}
+
+Fig.~\ref{fig:prisma} summarizes the original selection. The primary
+queries and supplementary searches identified 1,953 records. After
+removing 131 duplicates, 1,822 records were screened and 340 reports
+were sought. Among 170 retrieved reports, 69 were excluded and six
+related reports were recorded separately. The 95 included reports
+represented 92 studies, with 20 direct and 72 methodological studies.
+The report-level exclusion reasons were lack of a transferable
+evaluation (31), task or context (20), source type (14), and language
+(4). These reasons account for all 69 exclusions.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{build/selecao.pdf}
+\caption{Study selection in phase 2 and transition to the provisional
+  synthesis set in phase 3. Supplementary sources include citations,
+  targeted web searches, and project-supplied material.}
+\label{fig:prisma}
+\end{figure*}
+
+In phase 3, FinRCA-Bench was excluded on task scope. Its protocol
+measures the retrieval of records that support a diagnosis and the
+accuracy of root-cause classification. Even for a cause involving a
+payment-to-bank link, the evaluation unit is the cause assigned to
+the case \cite{ghawate2026}. The RECPAD benchmark meets the technical
+definition of 1:1 financial candidate ranking. It entered solely as
+project-supplied work with shared authorship and serves as an
+illustrative case in Appendix~\ref{anexo:recpad}. The provisional
+synthesis set therefore comprises 90 studies: 18 direct and 72
+methodological. The sensitivity analysis of the citation route would
+remove two further methodological sources, Jaro and Winkler, found
+only through citations from RECPAD \cite{jaro1989,winkler1990}.
+
+The extraction used here covers 18 direct and 14 methodological
+studies. The 1,070 protocol rows and 31,972 result rows include
+multiple configurations per study. One methodological comparison
+alone contributes 739 similarity graphs \cite{papadakis2023assign}.
+Configuration counts therefore reflect the granularity of extraction
+and the size of individual experiments. Table~\ref{tab:mapa-etapas}
+presents study counts. Studies covering several stages appear in
+several rows. Extraction is pending for 58 methodological studies
+and for some variants of studies already mapped. Supplementary
+full-text retrieval is documented in the phase 3 record and awaits
+integration into the synthesis.
+
+\subsection{Tasks, Outputs, and Cardinalities (Q1)}\label{sec:taxonomia}
+
+The bank-side input may be a single transaction or a group that
+shares a settlement. The counterpart may be an invoice, invoice line,
+ledger entry, or group of open items. Cardinality is oriented from
+bank to accounting records. A 1:1 link joins one record from each
+side. In a 1:N relation, one transaction links to multiple records,
+as when a payment covers several items. In an N:1 relation, several
+transactions settle an item, as in partial payments. An N:M relation
+groups records on both sides. The 1:0 and 0:1 categories represent
+records without a counterpart on the bank and accounting sides,
+respectively. These categories depend on record granularity. A 1:N
+relation at line level may be 1:1 at the invoice level when all lines
+belong to the same invoice.
+
+\begin{table}[!t]
+\caption{Studies Represented in the Provisional Extraction by Evaluated Stage}
+\label{tab:mapa-etapas}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}Yrr@{}}
+\toprule
+Stage & Direct & Methodological \\
+\midrule
+Generation or filtering & 1 & 4 \\
+Ranking & 0 & 1 \\
+Pair classification & 2 & 5 \\
+Assignment & 2 & 3 \\
+Decision or review & 15 & 3 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize A study may contribute to several stages.
+Counts include mapped evaluation proposals. The RECPAD case is in
+the appendix.
+\end{table}
+
+Fig.~\ref{fig:etapas} depicts stages that a system may combine or omit.
+The extraction classifies evaluations by the output they measure.
+A similarity score can rank alternatives, serve as a classifier feature,
+or weight an edge in an assignment graph. Metrics for these outputs
+describe different properties, even when the underlying score is shared.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics{build/etapas.pdf}
+\caption{Evaluation stages and their possible outputs. Arrows show a
+  conceptual sequence. An evaluation can isolate a stage or measure
+  the combined output of several stages.}
+\label{fig:etapas}
+\end{figure*}
+
+\paragraph{Candidate generation and filtering}
+The output is a candidate list per query or a set of candidate pairs.
+Candidates may come from date and amount windows, blocking on
+references, or a nearest-neighbor index. Evaluation can measure the
+fraction of true links retained, the number of comparisons avoided,
+and the associated cost. A filter may retain some true links in a
+group while making full reconstruction impossible. Link coverage and
+complete group coverage therefore require separate denominators.
+Gondi et al. describe candidate generation before classification and
+an automated decision \cite{gondi2025}.
+
+\paragraph{Ranking}
+The output is an ordered list per query. An evaluation may supply
+preconstructed lists or require the method to retrieve candidates.
+With one true counterpart per transaction, the relation is locally
+1:1 even when many candidates are listed. How an evaluation handles
+missing true counterparts, ties, and queries without a match determines
+what ranking metrics mean. The extracted direct evidence contains
+no evaluation of fixed lists with guaranteed true counterparts.
+Appendix~\ref{anexo:recpad} illustrates this design as a separate case.
+
+\paragraph{Pair classification}
+The unit is a pair presented to a classifier. Labels may be binary
+or distinguish exceptions and referral decisions. A test on preformed
+pairs measures the quality of those decisions. Inferring the performance
+of the full pipeline requires knowing which links were lost before
+the test and who labeled ambiguous pairs. Independent classification can
+assign high scores to two incompatible pairs. Global exclusivity
+requires an additional decision rule.
+
+\paragraph{Assignment and groups}
+A 1:1 assignment resolves competition for the same counterpart.
+Group assignment may enforce amount, currency, and item eligibility
+constraints. A metric may count links, exact groups, conflicts, or
+reconciled value. More than one set of items can account for the same
+payment of 100 euros. When several assignments are acceptable in
+accounting terms, the reference must state whether it recognizes all
+valid solutions or only the one that was posted. Munoz et al. backtest
+on statement entries and invoice lines. A test reconciliation may
+require several links \cite{munoz2025}.
+
+\paragraph{Decision and review}
+The system may accept, reject, defer, or refer an item. It may abstain
+when the highest-ranked candidate is ambiguous or a counterpart is
+expected later. The automated matching rate measures coverage under
+that policy. An operational evaluation may also measure precision among
+accepted matches, errors on items without a counterpart, time to resolve
+a case, and manual actions. The unit may be a transaction exposure,
+exception, session, or team. Sessions involving the same participant
+or the same batch of cases are dependent observations.
+
+\subsection{Method Families and Comparators (Q2)}\label{sec:metodos-avaliados}
+
+\paragraph{Identifiers, rules, and tolerances}
+An identifier shared across both sources reduces matching ambiguity.
+Sánchez Bautista studies the propagation of unique identifiers from
+bank transactions to enterprise resource planning (ERP) records and
+reports process outcomes before and after the intervention
+\cite{sanchez2026}. When references are incomplete, rules may combine
+amount, date, currency, entity, and text. Their order and tolerances
+change the number of candidates, the quality of the first proposal,
+and the volume of exceptions. A before-and-after comparison that changes
+both rules and system integration measures their joint effect. Validating
+match accuracy requires a reference independent of the key used to
+generate the pairs.
+
+\paragraph{Similarity and probabilistic linkage}
+Graded comparisons accommodate textual variation and small differences
+in dates and amounts. Probabilistic methods can distinguish common
+from rare evidence and define a range for review. Fellegi and Sunter
+formulate three decisions at pair level and distinguish false links
+from missed links \cite{fellegi1969}. Chew uses unique-amount matches
+before retrieving other candidates with text representations, with
+validation in the monthly process \cite{chew2020}. Results for the
+second stage concern the subset remaining after unique-amount matches.
+The design shows why the route by which each case reaches a method
+matters for evaluation.
+
+\paragraph{Supervised classifiers and language models}
+Logistic regression, support vector machines, random forests, and
+language models can classify links using text, attributes, and
+structured comparisons. Evaluation depends on the construction of
+training and test sets, the threshold, and class balance.
+Foxcroft et al. vary the negative-to-positive ratio. Ditto compares
+datasets and augmentation choices using explicit partitions
+\cite{foxcroft2024,li2020ditto}. These designs can inform financial tests
+that use the same pairs and labeling rules for each comparison.
+
+In the direct evidence, Gondi et al. place a tree-based classifier
+after candidate retrieval. The study calls the step re-ranking and
+reports precision, recall, and their harmonic mean (F1) for its output
+\cite{gondi2025}.
+Theodoro and Sberse evaluate verdicts on preformed pairs and vary
+prompts, generation budgets, and training seeds \cite{theodoro2026}.
+Their primary metric weights exceptions, while flagging precision
+describes a different operational outcome. Ranking models by one
+result can obscure the trade-off between the two.
+
+\paragraph{Graphs, optimization, and post-processing rules}
+Graphs can represent similarity scores and constraints between
+decisions. Bipartite assignment can choose exclusive pairs on a fixed
+graph. Papadakis et al. compare algorithms under that constraint and
+vary how similarity is constructed \cite{papadakis2023assign}. The
+reported thresholds were selected using performance on the same
+graph. This design compares algorithms on the same assignment problem.
+To estimate performance for a new month or organization, threshold
+selection requires separate data. In Munoz et al., graph representations
+support link prediction, and post-processing uses scores and amounts
+to propose groups \cite{munoz2025}. The observed quality applies to
+that combination of scoring and post-processing.
+
+\paragraph{Automation and hybrid policies}
+Process automation may prepare files, apply rules, post entries, and
+route exceptions. Azemi and Bala, Couto, and Ravalji and Jain report
+process times or costs \cite{azemi2025,couto2025,ravalji2025}. A secure
+ERP integration or bank connector can change processing time even
+under a similar matching rule \cite{prakashkumar2025}. Hybrid policies
+can combine a learned score with fallback rules, as in Ghory's
+simulation \cite{ghory2026}. Where the source describes the rule and
+the operator's role, the extraction records them to identify which
+component each result measures.
+
+\subsection{Evaluation Protocols (Q3)}\label{sec:protocolos-avaliacao}
+
+\subsubsection{Data, Reference Standards, and Candidate Construction}
+
+Direct evaluation designs include operational histories, simulations
+based on historical data, synthetic generators, and prepared case sets
+for experiments with operators. Historical data can preserve patterns
+in amounts, references, and delays. Their use as a reference depends
+on who verified the links and what information was available.
+Munoz et al. use matches verified by one company's accountants and
+reconstruct the data available at each step of their backtest
+\cite{munoz2025}.
+
+The composition of negatives can change task difficulty while the
+method stays fixed. Pairs retained after filtering tend to contain fewer
+easy negatives. Papadakis et al. reconstruct benchmarks after blocking
+to study harder pairs. OpenSanctions Pairs, outside financial matching,
+also includes difficult pairs that survive blocking and automatically
+propagated labels \cite{papadakis2024critical,smith2026}. These examples
+motivate documenting the origin and difficulty of negatives at each
+stage. Transfer to payment matching depends on how well the evaluated
+population represents the candidates encountered in operation.
+
+In Foxcroft et al., the reported random forest F1 on Abt-Buy drops
+from 0.90 to 0.74 as the positive-to-negative ratio in the test
+changes from 1:1 to 1:5, with training fixed at 1:1. The test
+retains its positives and adds negatives. The notebooks pool
+predictions across all ten rotations before calculating the threshold
+and metrics, which limits interpretation as separate validation per
+fold. The areas under the precision--recall curves use trapezoidal
+integration. Comparing them with average precision would require
+recalculating both measures from the same predictions
+\cite{foxcroft2024}. This experiment isolates a prevalence change in
+a constructed pair population for a fixed classifier.
+
+Simulations allow the reference to be generated alongside the records
+while types of error are varied. Whether the reference is realistic
+is a separate question. Lam et al. compare linkage of individuals in
+real data and synthetic replicas \cite{lam2024}. Under the deterministic
+rule, the missed-link rate is 4.59\% in the original data, 4.72\% in
+the first synthetic scenario, and 0.05\% in the second. The scenarios
+differ in both error mechanisms and their co-occurrence. Transfer to
+bank reconciliation requires characterizing difficult negatives,
+missing counterparts, and perturbations using domain data. A generator
+can still test a specific mechanism when the inference is confined
+to the constructed scenario.
+
+\subsubsection{Metrics, Denominators, and Comparisons Within Protocols}
+
+A measure depends on the unit and denominator of the evaluation, even
+when several measures use the same records (Table~\ref{tab:denominadores}).
+
+\begin{table*}[!t]
+\caption{Examples of Denominators and Their Implications for Comparison}
+\label{tab:denominadores}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{0.20\textwidth}YY@{}}
+\toprule
+Output & Denominator or unit & Information to verify \\
+\midrule
+Retrieved pairs & True links in the population &
+  Does the reference include links lost during filtering? \\
+Ranking hits & Eligible queries under the evaluation rule &
+  How are missing true candidates, ties, and multiple relevant candidates treated? \\
+Pair precision & Pairs predicted positive &
+  Is evaluation conditional on pairs retained after blocking? \\
+Exact groups & Eligible reference reconciliations &
+  How do incomplete groups and alternative valid solutions affect counts? \\
+Automated coverage & All transactions or eligible transactions &
+  Does the numerator count all acceptances or correct acceptances? \\
+Time and effort & Sessions, cases, operators, or batches &
+  Are participants repeated and are other workflow changes measured? \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Candidate coverage}
+Link coverage is the fraction of true links in the target population
+that survive filtering. A group survives only if the filter retains
+every required link. For a list per transaction, evaluation can set a
+fixed neighbor count or choose it to meet a coverage target on
+validation data. Gondi et al. report coverage of at least 99\% at
+$k=50$ for BM25 ranking and approximate nearest-neighbor search.
+Reference counts and group coverage are unclear \cite{gondi2025}.
+The benchmark of supervised contrastive blocking (SC-Block) separates
+comparisons at fixed $k$ from those that choose $k$ using validation data
+\cite{brinkmann2024}. For the same blocker on the large Web Data Commons
+blocking benchmark (WDC-B),
+reported recall rises from 56.7\% at $k=5$ to 89.5\% at $k=50$.
+The latter produces approximately five million candidates. This
+difference describes the effect of the candidate budget in that
+benchmark. The appropriate budget depends on the coverage and review
+volume the operational task requires.
+
+\paragraph{Ranking and ties}
+If $R_i$ is the rank of the true candidate for query $i$, mean
+reciprocal rank (MRR) averages $1/R_i$. The evaluation must specify
+how it handles missing true counterparts and tied scores. It may use
+the average, best, or worst position in the tie, or an explicit
+tie-breaking rule. These choices change the metric when ties are
+frequent. A unique top-1 hit requires the true candidate to be the
+sole candidate with the highest score. The top-tie rate describes
+ambiguity at the maximum score, including cases in which the true
+candidate scores lower. Appendix~\ref{anexo:recpad} shows how these
+metrics can move in different directions when a field is removed
+and the candidates are held fixed.
+
+\paragraph{Preformed pairs and classification verdicts}
+Pair precision and recall use predicted positive pairs and reference
+positive pairs as their respective denominators. The F1 score combines
+the two rates. When the test excludes pairs lost in filtering, recall
+is conditional on presence in the evaluated set. Theodoro and Sberse
+use another denominator for their preformed-pair evaluation.
+Severity-weighted recall includes only exceptions. In the
+development set for seed 777, fine-tuned Qwen scores 0.9007 and
+DeepSeek scores 0.8719 under different generation budgets. In an
+exploratory experiment using the same prompt and five samples, the
+respective rates are 0.9401 and 0.9689. The ranking depends on the
+protocol. The frozen test set was not scored \cite{theodoro2026}.
+Interpretation also depends on flagging precision, the cost of
+escalating cases, and comparable inference settings.
+
+\paragraph{Exact groups and partial recovery}
+In Munoz et al., a group is exact only when every required link is
+identified. Table 1 in that study reports 0.8472 for Xero and 0.9270
+for graph-based logistic regression (G-LogReg) with rounding to 100 US
+dollars in the same stated test.
+For the 1:N stratum, the corresponding values are 0.8125 and 0.8475.
+The stratum is defined at the invoice-line level and its size is
+unconfirmed. The study describes 249 test reconciliations over
+12 weeks. The effective denominator and weighting of weekly rates
+remain unclear. For example, Xero's overall rate cannot be expressed
+as a simple ratio with 249 as the denominator. The study's partial
+coverage measure uses a $k$ determined by the reference for each
+group. Some comparators use a fixed cutoff to make their decisions
+\cite{munoz2025}. Five model runs share the same time window and
+show variability across seeds. External validation requires another
+period, organization, or otherwise independent population.
+
+\paragraph{Decision coverage, accuracy, and cost}
+The public BenchRec rules distinguish correct matches among
+transactions with a counterpart from the proportion of proposals
+that are correct. The competition combines these rates using
+a weight that reflects the cost of an error \cite{benchrec2023}.
+Using such an objective requires specifying which decisions contribute
+to the cost. The benefit of automation also depends on the manual
+effort it replaces and the abstention policy. Sharma's replay
+illustrates the timing issue. A counterpart missing at decision
+time may still be in transit. The spurious-break rate uses obligations
+settled by the bank as its denominator: 848 in the normal scenario
+and 383 under failures. The unit is a ledger obligation. An absence
+on the bank side is therefore 0:1 in our bank-to-accounting orientation.
+The simulator separates a mismatch from a premature decision
+\cite{sharma2026}.
+
+In Ghory's simulation, rules automatically post 42\% of payments and
+the hybrid approach posts 71\%. Reported precision among automated
+postings is 98.1\% and 97.8\%, respectively. Each precision estimate
+conditions on the postings accepted by its own arm, so coverage and
+precision must be read together. The denominator of the erroneous
+posting rate remains ambiguous \cite{ghory2026}. These results describe
+a simulation with anonymized operational history.
+
+In Maulidiyah et al., 354 automatic matches cover 73.75\% of 480
+presented exposures and 92.19\% of 384 eligible exposures. The
+numerator is the same, while the denominators answer two operational
+questions. The study also evaluates exception handling in a crossover
+design. The mean difference in participant-level median active time
+was $-1.48$ minutes, with a 95\% confidence interval of $[-2.69,-0.28]$.
+The difference in accuracy was $-5.21$ percentage points, with a 95\%
+confidence interval of $[-16.42,6.01]$. The authors report uncertainty
+about data provenance, equivalence of case sets, and operational
+documentation. The experiment informs exception-handling effort
+under those conditions and offers limited evidence on automated
+matching precision \cite{maulidiyah2026}.
+
+\Needspace{5\baselineskip}
+\section{Discussion}\label{sec:discussao}
+
+\subsection{Comparability and Conditions for Transfer}
+
+Matching errors can arise at several stages. A filter can lose a true
+link. A ranker can retrieve it without distinguishing it from plausible
+alternatives. An assignment may conflict with another transaction's
+decision or drop a link required for a complete group. An acceptance
+policy may then abstain. A local metric describes the corresponding
+stage and the inputs it receives. When there is one true link per
+transaction, the overall fraction of correct links depends on candidate
+coverage, accuracy conditional on retrieval, and the decision policy.
+In a group task, exact reconciliation requires retaining all required
+links.
+
+Comparable tests must define the same evaluated population. A sampled
+pair test can have a positive rate quite different from the candidate
+lists presented to an operator. A test that omits items without a
+counterpart limits inference about correct rejection. When the study
+deliberately changes prevalence or candidate selection, that change is
+part of the experiment, as in the ratio comparison by Foxcroft et al.
+\cite{foxcroft2024}. Reporting positives, negatives, and the sampling
+process helps interpret the final score.
+
+Comparisons also depend on the reference and decision rule. In a
+1:1 task, running algorithms on the same graph isolates assignment.
+Tuning one method on that graph and setting another's threshold
+separately yields different designs. For financial groups, references
+may come from historical postings or adjudication of candidate
+solutions. These answer different questions when several groups
+satisfy the amount constraint. Sampling can support validation when
+a complete reference is too costly. Marchant and Rubinstein evaluate
+estimators based on sampled pairs, while Binette et al. sample
+reference groups with known inclusion probabilities
+\cite{marchant2017,binette2024eval}. Applying these approaches in
+finance requires specifying the population, sampling, and adjudication
+at the same unit as the decision.
+
+The information available at decision time must also be comparable.
+A retrospective test can include entries created after a bank
+transaction appeared. A time-based split can test for drift. Splitting
+by entity as well can test performance on unseen counterparts, as in
+the longitudinal ICE-ID design \cite{carvalho2025}. When the same
+event generates several scenarios, uncertainty estimates should
+account for their dependence.
+
+\subsection{Evidence Gaps and Research Priorities}
+
+The extracted direct evidence concentrates on decision and review.
+Munoz et al. measure exact groups in a backtest, but the material
+extracted to date rarely distinguishes performance for N:1 and N:M
+relations. Exact group accuracy is interpretable alongside the group
+definition, the unit of accounting, and the exclusivity rule
+\cite{munoz2025,benchrec2023}.
+
+An end-to-end evaluation that measures candidate coverage, ranking,
+exact group accuracy, and automated decisions on the same batch can
+locate losses across the pipeline. A reference should distinguish a
+transaction with no counterpart from a link missed by candidate
+retrieval. It should also identify multiple groups that satisfy the
+accounting constraints. Both distinctions are needed to evaluate
+rejection, delayed decisions, and exclusivity. An auditable synthetic
+generator and a private reference serve different purposes when
+access to financial data is restricted \cite{lam2024,sharma2026}.
+
+\subsection{Review Limitations}
+
+The original database search used OpenAlex. The unavailability of
+Scopus, Web of Science, and native RCAAP search reduced coverage
+of the planned sources. Citation searching and targeted web searching
+provided partial coverage. In the original search, half of the 340
+reports sought remained unretrieved and their eligibility was unknown.
+Availability may differ by language, source type, and evaluation design.
+Screening by one reviewer and pending independent verification limit
+the assessment of borderline cases. The provisional extraction from
+32 studies and the concentration of configurations in a few benchmarks
+limit interpretation of frequencies. Configuration and result counts
+should therefore be read alongside study counts.
+
+The analysis characterizes validity and comparability by dimension.
+Studies with aggregate outcomes and unclear denominators mainly
+inform the description of evaluation designs.
+
+\subsection{RECPAD Provenance and Selection Sensitivity}
+
+Francisco Simões and Cristiana Areias authored the RECPAD study.
+The project supplied it and Appendix~\ref{anexo:recpad} presents
+it as an illustrative case \cite{simoes2026}. Jaro and Winkler meet
+the methodological eligibility criteria and were found through
+RECPAD citations. Removing these two sources in a sensitivity
+analysis yields 88 studies, of which 18 provide direct evidence.
+
+\section{Conclusion}\label{sec:conclusao}
+
+Bank reconciliation matching involves candidate retrieval, ranking,
+classification, assignment, and review. Evidence extracted so far
+shows that comparison requires specifying the stage, cardinality,
+reference, candidate composition, and metric denominator. Correctly
+classifying a pair, recovering a complete group, and making a correct
+automated decision are different outcomes within the same pipeline.
+The provisional map identifies gaps in grouped matches, missing
+counterparts, ties, and out-of-sample validation. Completing extraction
+and independent verification will establish the coverage of the
+synthesis.
+
+\appendices
+\section{Illustrative RECPAD Case}
+\label{anexo:recpad}
+\input{anexos/recpad}
+
+\section*{Acknowledgment}
+OpenAI Codex \cite{openaiCodex} was used to translate and adapt the
+manuscript into English, including the abstract, index terms,
+Sections~\ref{sec:intro}--\ref{sec:conclusao}, figures, tables, and
+appendix. The project records also document data extraction and
+methodological cross-checks assisted by artificial intelligence (AI).
+Independent human verification of the extraction is pending.
+
+\bibliographystyle{IEEEtran}
 \bibliography{referencias}
 
-\clearpage
-\input{anexos/recpad}
+% Add the confirmed short biographies for all authors after the references.
+\EOD
 \end{document}

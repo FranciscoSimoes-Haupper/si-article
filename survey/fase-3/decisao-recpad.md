@@ -1,0 +1,15 @@
+# Uso do RECPAD na fase 3
+
+**Decisão de 28 de novembro de 2026 · Usar como caso ilustrativo no anexo.** Estudo `SI-E-05965B750F23`, relatório `SI-R-05965B750F23`. O parecer assistido por IA concordou com a classificação técnica e condicionou a contagem à justificação da via de entrada. Falta a verificação humana sem autoria no RECPAD. [Registo da revisão](revisao-metodologica.md)
+
+| Critério v1.1 | Evidência e decisão |
+| --- | --- |
+| Tarefa e contexto | O PDF, §§2–3.1, define a ordenação de lançamentos contabilísticos para um movimento bancário, com as duas vistas geradas separadamente a partir do mesmo evento. |
+| Avaliação | O PDF, §§3.1–3.3 e tabelas 1–2, documenta o gerador, o rótulo de referência, os negativos, a partição por sementes, seis métodos/variantes e a política de empates. Satisfaz tanto o critério de avaliação empírica como o de benchmark auditável. |
+| Tipo, idioma e data | Comunicação em inglês, em versão final fornecida pelo projeto. O programa oficial da conferência de 30 de outubro de 2026 lista o trabalho com o ID 130, com título e autoria correspondentes ao PDF. O primeiro autor confirma a apresentação em póster. O arquivo de resultados está público e a revisão é datada de 11 de setembro de 2026. A data da primeira disponibilização do PDF final ou do repositório fica por confirmar. A decisão de data usa a comunicação pública de outubro, anterior ao corte de 20 de novembro. |
+| Relação de autoria | Francisco Simões, que forneceu o benchmark para o SI Article, é coautor do RECPAD com Cristiana Areias. É trabalho anterior da equipa do projeto. O PDF identifica a autoria e a fase 2 documenta a proveniência. |
+| Proveniência, contagem e uso | A v1.0 admitia o caso fornecido pelo projeto e a fase 2 contou-o uma vez. A v1.1 prevê a avaliação para inclusão quando o caso surgir entre as fontes da revisão. A única via documentada é `PROJETO`. As tabelas da fase 3 conservam o protocolo e os resultados sob `CASO_ILUSTRATIVO`. As contagens da síntese excluem o caso. |
+
+A tabela 2 é um diagnóstico pós-hoc por operação. A contagem principal conserva os achados por citação. Jaro (1989) e Winkler (1990) têm o RECPAD como única via de descoberta. A influência dessa via consta da [síntese](sintese.md#caso-ilustrativo-para-o-anexo-recpad).
+
+Fontes. [Identificação e SHA-256 do PDF](../fase-2/README.md#caso-recpad), confirmados contra o exemplar local (`cbf406d13857bd76438c3e0bd5b11f2af276e695ae1e639ac4f94af2b245e568`). [Revisão datada do arquivo numérico](https://github.com/franciscoSimoes15/bank-reconciliation-benchmark/commit/1ec98d353fcb94ad0397262cf696ba8fa21afc66). [Revisão do código e dados consultados](https://github.com/franciscoSimoes15/bank-reconciliation-benchmark/tree/b828606ecf018a223ab3c7638690684d18c06860). [Programa oficial, póster 130](https://recpad2026.estgv.ipv.pt/programme) · [Relato da apresentação pelo primeiro autor](https://pt.linkedin.com/posts/franciscosimoes15_recpad2026-research-bankreconciliation-activity-7523341968106516482-tea-).

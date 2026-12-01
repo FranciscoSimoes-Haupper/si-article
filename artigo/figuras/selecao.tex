@@ -1,0 +1,35 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  nodebox/.style={draw=black!70, rounded corners=1.5pt, fill=black!3,
+    align=center, font=\small, text width=5.7cm, minimum height=9mm,
+    inner sep=4pt},
+  heading/.style={nodebox, fill=black!10, font=\small\bfseries},
+  total/.style={nodebox, text width=10.5cm, minimum height=12mm},
+  flow/.style={-{Stealth[length=2mm]}, thick, draw=black!70}
+]
+\node[heading] (aa) at (-3.25,0) {OpenAlex searches (A/B)};
+\node[heading] (bb) at (3.25,0) {Supplementary searches and sources};
+\node[nodebox] (a1) at (-3.25,-1.30) {1,263 records identified\\7 duplicates removed};
+\node[nodebox] (b1) at (3.25,-1.30) {690 records identified\\124 duplicates removed};
+\node[nodebox] (a2) at (-3.25,-2.80) {1,256 records screened\\988 excluded by title and abstract};
+\node[nodebox] (b2) at (3.25,-2.80) {566 records screened\\494 excluded by title and abstract};
+\node[nodebox] (a3) at (-3.25,-4.30) {268 reports sought\\137 unretrieved};
+\node[nodebox] (b3) at (3.25,-4.30) {72 reports sought\\33 unretrieved};
+\node[nodebox] (a4) at (-3.25,-5.95) {131 reports assessed\\62 excluded, 5 related reports recorded separately};
+\node[nodebox] (b4) at (3.25,-5.95) {39 reports assessed\\7 excluded, 1 related report recorded separately};
+\node[nodebox] (a5) at (-3.25,-7.38) {64 evidence reports};
+\node[nodebox] (b5) at (3.25,-7.38) {31 evidence reports};
+\node[total] (all) at (0,-8.96) {\textbf{Phase 2:} 95 reports, 92 studies\\20 direct and 72 methodological};
+\node[total, fill=black!10] (synth) at (0,-10.72) {\textbf{Provisional phase 3 synthesis set:} 90 studies\\One scope exclusion and one illustrative appendix case};
+\foreach \col in {a,b} {
+  \draw[flow] (\col\col) -- (\col1);
+  \foreach \from/\to in {1/2,2/3,3/4,4/5}
+    \draw[flow] (\col\from) -- (\col\to);
+}
+\draw[flow] (a5.south) -- ([xshift=-28mm]all.north);
+\draw[flow] (b5.south) -- ([xshift=28mm]all.north);
+\draw[flow] (all) -- (synth);
+\end{tikzpicture}
+\end{document}

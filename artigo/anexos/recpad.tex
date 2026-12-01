@@ -1,17 +1,64 @@
-\section*{Anexo A. Nota sobre o RECPAD}
+Francisco Simões and Cristiana Areias evaluated candidate ranking in
+synthetic bank reconciliation at RECPAD \cite{simoes2026}. The project
+supplied the report. Given its provenance and the authorship connection,
+it appears here as an illustrative case outside the synthesis counts.
+It evaluates 1:1 ranking with the true candidate guaranteed to appear
+in each list.
 
-O RECPAD, desenvolvido por Francisco Simões e Cristiana Areias, é um
-benchmark sintético de ordenação de candidatos na reconciliação bancária.
-Cada movimento é avaliado com uma lista fixa que inclui uma única
-correspondência correta. O desenho permite observar a posição dessa
-correspondência e a ocorrência de empates no primeiro lugar.
+\paragraph{Design}
+The benchmark generates 500 events across five seeds, with eight
+paired scenarios per event and 4,000 cases in total. Each list contains
+one true candidate, six negatives from other events, and three
+constructed hard negatives. Candidate identities and initial order
+remain fixed across scenarios for each event. The eight cases from an
+event share the reference and candidates. Mean reciprocal rank (MRR)
+uses the average position for ties. Unique top-1 requires the true
+candidate to be the only one with the highest score. The top-tie rate
+counts any tie at that score.
 
-Estas métricas descrevem a ordenação quando a correspondência correta
-está disponível. A recuperação de candidatos, as decisões sobre
-movimentos sem correspondência e a atribuição entre vários movimentos
-exigem protocolos próprios.
+\begin{table}[!t]
+\caption{Ranking Results With Fixed Candidate Lists}
+\label{tab:recpad}
+\centering
+\small
+\begin{tabularx}{\columnwidth}{@{}Yrrr@{}}
+\toprule
+Metric & M4 & M4-D & M4-D minus M4 \\
+\midrule
+Unique top-1 & 79.80\% & 74.95\% & $-4.85$ pp \\
+MRR & 0.8850 & 0.8887 & $+0.0037$ \\
+Top-tie rate & 1.23\% & 14.18\% & $+12.95$ pp \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\raggedright\footnotesize pp denotes percentage points.
+\end{table}
 
-Este anexo regista a ligação com o trabalho anterior. A contribuição do
-survey resulta da síntese das fontes selecionadas segundo o protocolo.
-O código e as instruções de reprodução estão no
-\href{https://github.com/franciscoSimoes15/bank-reconciliation-benchmark}{repositório do RECPAD}.
+\paragraph{Interpretation}
+M4-D removes the description and keeps the other fields and candidate
+lists fixed. Table~\ref{tab:recpad} shows a small increase in MRR
+alongside a drop in unique top-1 hits and more ties at the highest
+score. A post hoc analysis locates the difference. In all 84 bank-fee
+events, a hard negative shares the true candidate's amount and date
+and likewise has no reference or entity field. The descriptions differ.
+Without the description, M4-D assigns the same score to that negative
+and the true candidate.
+
+Across 672 bank-fee cases, unique top-1 falls from 35.27\% for M4
+to 0.00\% for M4-D. In the remaining 3,328 cases, it rises from
+88.79\% to 90.08\%. M4 produces 194 more unique hits overall,
+comprising 237 more among bank fees and 43 fewer in the other cases.
+This imbalance follows from the construction of the hard negatives.
+Across 500 pairs of natural and amount-perturbed cases, M4 retains
+the rank of the true candidate, unique top-1 status, and the size of
+the top tie. All three hard negatives also retain the true amount.
+This test therefore concerns a specific class of candidates.
+
+The case illustrates how to interpret ranking metrics with fixed
+lists and guaranteed true counterparts. Candidate-generation
+coverage, rejection of transactions without a counterpart, and
+global assignment require their own populations and evaluation
+outputs. The contrasts are descriptive. Seeds reflect variation in
+the generator, and paired scenarios for the same event are dependent.
+The archived revision cited for the study contains code, data, and
+the diagnostic analysis by transaction type.

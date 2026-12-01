@@ -1,0 +1,20 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw=black!70, fill=black!4, rounded corners=1.5pt,
+    align=center, text width=2.40cm, minimum height=16mm, font=\small,
+    inner sep=2pt},
+  flow/.style={-{Stealth[length=2mm]}, thick, draw=black!70}
+]
+\node[stage] (g) at (0,0) {\textbf{Filtering}\\Candidate list or set};
+\node[stage] (r) at (2.92,0) {\textbf{Ranking}\\Ordered candidates};
+\node[stage] (c) at (5.84,0) {\textbf{Classification}\\Label for each pair};
+\node[stage] (a) at (8.76,0) {\textbf{Assignment}\\Exclusive pairs or groups};
+\node[stage] (d) at (11.68,0) {\textbf{Decision}\\Accept, reject, or review};
+\draw[flow] (g) -- (r);
+\draw[flow] (r) -- (c);
+\draw[flow] (c) -- (a);
+\draw[flow] (a) -- (d);
+\end{tikzpicture}
+\end{document}
