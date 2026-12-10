@@ -11,6 +11,9 @@
 /artigo/*.toc
 /artigo/build/
 
+# Documentação e artefactos locais da fase 4
+/survey/fase-4/
+
 # Painel local de pesquisa
 /painel/dados/
 /painel/web/dist/
