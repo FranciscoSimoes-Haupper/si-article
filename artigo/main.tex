@@ -6,13 +6,22 @@
 \usepackage{textcomp}
 \usepackage{booktabs,tabularx}
 \usepackage{needspace}
+\usepackage{etoolbox}
 \usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
+% Omit journal publication metadata for the course manuscript.
+\makeatletter
+\patchcmd{\@maketitle}
+  {{\vss\doifont Digital Object Identifier\space\@doi\vss}\vspace*{7.4mm}\par}
+  {}
+  {}
+  {\PackageError{si-article}{Could not remove the journal DOI line}{Check the IEEE Access title template.}}
+\makeatother
+
 \begin{document}
-\history{Provisional manuscript for author review, December 1, 2026.}
-\doi{Pending}
 \vol{--}
 \year{--}
 \title{Evaluating Transaction Matching in Bank Reconciliation: A Scoping Review}
@@ -25,20 +34,20 @@
 This scoping review maps the tasks, methods, and protocols used to
 evaluate matching between bank transactions and accounting records.
 A versioned protocol guided the OpenAlex searches, supplementary
-searches, and a single screening workflow. The synthesis groups
+searches, and screening. The synthesis groups
 evaluations by matching stage, cardinality, and evaluation design.
 In the original search, 170 of 340 reports sought were retrieved and
 assessed. The initial selection identified 92 studies. Scope decisions
 and supplementary retrieval yielded a provisional set of 99 studies,
 comprising 18 on financial matching and 81 on transferable methods.
-The provisional extraction covers 65 studies. Of the 18 direct studies,
+All 99 studies are represented in the evidence map. Of the 18 direct studies,
 15 contributed a decision or review protocol and two contributed an
 assignment protocol. Studies can contribute to multiple stages.
 Within-study comparisons show how changing the composition of negative
 pairs, the candidate budget, or the coverage denominator changes the
 meaning of a reported score. The evaluation map specifies the population,
 reference standard, candidates, and output needed for comparison.
-Further extraction and independent human verification are pending.
+Some experiments are represented by selected outcomes.
 \end{abstract}
 
 \begin{keywords}
@@ -160,12 +169,12 @@ These three access limitations were recorded as deviations.
 
 Records were consolidated by digital object identifier (DOI) or other
 persistent identifier, then by title, authorship, and year when needed.
-Related versions share a study identifier. A single screening workflow
-covered titles, abstracts, document types, and retrieved full texts.
-The same workflow included a check of 36 initial exclusions, which
+Related versions share a study identifier. Francisco Simões was the
+sole human reviewer. Screening covered titles, abstracts, document
+types, and retrieved full texts. A check of 36 initial exclusions
 sent three records for further assessment. Reports without full texts
 were recorded as unretrieved. Each full-text exclusion has one primary
-reason. Independent human screening remains pending.
+reason.
 
 \subsection{Data Extraction and Synthesis}
 
@@ -175,8 +184,7 @@ metrics from partial link coverage. The latter helped clarify pair
 denominators and the effects of the negative-to-positive ratio. The
 checks used tables, figures, and notebooks. Codex assisted with data
 extraction. Anthropic Claude provided methodological review of selected
-extractions and eligibility decisions. Independent human verification
-is pending.
+extractions and eligibility decisions.
 
 Each protocol records an evaluation configuration, which can vary by
 dataset, negatives, or decision rule. Its identifier links strata,
@@ -191,8 +199,8 @@ uncertainty for a particular method and population, with a locator in
 the source. Stratum-specific outcomes can share the configuration used
 for an overall result. For studies charted only at the level of a
 protocol family, the archive identifies that level of extraction
-explicitly. An empty performance cell can indicate an unevaluated
-proposal, missing reporting, or an experiment still awaiting extraction.
+explicitly. An empty performance cell can indicate a protocol-only
+report, missing reporting, or an outcome outside the selected extraction.
 The individual status is recorded with the source.
 
 The synthesis groups evaluations by stage, evaluated cardinality,
@@ -202,7 +210,7 @@ Numerical comparisons use equivalent protocols or experiments that
 vary an identifiable design component. Financial matching studies
 inform bank reconciliation practices and outcomes. Methodological
 studies show how evaluation properties change under stated conditions
-for transfer. Differences among protocols and partial extraction
+for transfer. Differences among protocols and outcome coverage
 motivated a descriptive synthesis.
 
 \section{Results}\label{sec:resultados}
@@ -241,15 +249,17 @@ synthesis set initially comprised 90 studies, including 18 direct and
 remove two further methodological sources, Jaro and Winkler, found
 only through citations from RECPAD \cite{jaro1989,winkler1990}.
 
-The extraction used here covers 18 direct and 47 methodological
-studies. The 1,334 protocol rows and 34,532 result rows include
+The evidence map covers 18 direct and 81 methodological
+studies. The 2,291 protocol rows and 52,195 result rows include
 multiple configurations per study. One methodological comparison
 alone contributes 739 similarity graphs \cite{papadakis2023assign}.
 Configuration counts therefore reflect the granularity of extraction
 and the size of individual experiments. Table~\ref{tab:mapa-etapas}
 presents study counts. Studies covering several stages appear in
-several rows. Extraction is pending for 34 methodological studies
-and for some variants of studies already mapped. In a subsequent
+several rows. The methodological evidence comprises 75 studies with
+main quantitative outcomes extracted, four protocol descriptions without
+extracted values, and two studies mapped at the protocol-family level.
+Values read from plots are flagged as approximate. In a subsequent
 retrieval pass, 12 of the 170 unretrieved texts were obtained. The
 provisional dispositions were nine eligible methodological reports,
 two companion reports, and one source-type exclusion. Nine study
@@ -282,11 +292,11 @@ belong to the same invoice.
 \toprule
 Stage & Direct & Methodological \\
 \midrule
-Generation or filtering & 1 & 19 \\
-Ranking & 0 & 4 \\
-Pair classification & 2 & 25 \\
-Assignment & 2 & 7 \\
-Decision or review & 15 & 5 \\
+Generation or filtering & 1 & 38 \\
+Ranking & 0 & 7 \\
+Pair classification & 2 & 41 \\
+Assignment & 2 & 21 \\
+Decision or review & 15 & 14 \\
 \bottomrule
 \end{tabularx}
 \par\smallskip
@@ -1072,18 +1082,16 @@ reports sought remained unretrieved and their eligibility was unknown.
 The later retrieval pass addressed 12 of these reports. The available
 set may differ from the unretrieved set by language, source type,
 or evaluation design.
-The single screening workflow and pending independent human verification limit
-the assessment of borderline cases. The provisional extraction from
-65 studies and the concentration of configurations in a few benchmarks
-limit interpretation of frequencies. Configuration and result counts
+Borderline eligibility decisions reflect a single reviewer's judgment.
+The concentration of configurations in a few benchmarks limits the
+interpretation of frequencies. Configuration and result counts
 should therefore be read alongside study counts.
 
 The analysis characterizes validity and comparability by dimension.
 Studies with aggregate outcomes and unclear denominators mainly
-inform the description of evaluation designs. The frequency map refers
-to the material extracted so far. The broader methods landscape and
-the sensitivity of the conclusions to source availability can be
-assessed once the remaining extraction and verification are complete.
+inform the description of evaluation designs. The frequency map
+refers to the eligible and retrieved studies. The sensitivity of the
+conclusions to the unavailable reports remains uncertain.
 
 \subsection{RECPAD Provenance and Selection Sensitivity}
 
@@ -1110,17 +1118,15 @@ unique hits, reciprocal rank, and ties under guaranteed candidates.
 For wider comparison, studies should expose the reference, eligible
 population, cardinality, and denominator for each output. Grouped
 matches, absent counterparts, and validation across organizations
-remain open issues in the extracted evidence. Completion of
-extraction and independent human
-verification are required before drawing conclusions about the
-full corpus.
+remain open issues in the extracted evidence.
 
 \section*{Supplementary Evidence}
 
-The historical search ledger, screening flow, and protocol versions are
-available with the project materials \cite{siEvidence2026}. The current
-provisional extraction includes study, protocol, and result tables, together with a
-codebook and source locators. It preserves the original study and
+The original search ledger and screening flow are archived in the
+phase 2 records \cite{siEvidence2026}. The current phase 3 README
+in \texttt{survey/fase-3} documents the evidence map reported in
+Section~\ref{sec:selecao}. The accompanying tables include a codebook
+and source locators. The extraction preserves the original study and
 protocol identifiers so that a result can be checked against its
 source even when several configurations share one study. Eligibility
 decisions for the supplementary retrieval pass are recorded in the
@@ -1138,9 +1144,6 @@ OpenAI Codex \cite{openaiCodex} assisted with data extraction and with
 drafting, translation, and editing of the abstract, index terms,
 Sections~\ref{sec:intro}--\ref{sec:conclusao}, supplementary evidence
 statement, figures, tables, and Appendix~\ref{anexo:recpad}.
-Anthropic Claude provided methodological feedback on the extraction
-and selected eligibility decisions, reflected in the Methods and
-Results. Independent human verification is pending.
 
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}

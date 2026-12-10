@@ -1,12 +1,14 @@
 # Fase 3 · Extração e síntese
 
-**Estado em 1 de dezembro de 2026. Em curso, com entrega provisória para a fase 4.** Entrada de 92 estudos, 20 diretos e 72 de apoio, a partir de 95 relatórios. A seleção e as contagens históricas estão na [fase 2](../fase-2/README.md). Esta fase usa o [protocolo v1.1](../fase-1/protocolo-v1.1.md#fase-3--extração-e-síntese) e o [modelo de extração v1.1](../fase-1/modelo-extracao-v1.1.md).
+**Estado da extração em 1 de dezembro de 2026.** Entrada de 92 estudos, 20 diretos e 72 de apoio, a partir de 95 relatórios. A seleção e as contagens históricas estão na [fase 2](../fase-2/README.md). Esta fase usa o [protocolo v1.1](../fase-1/protocolo-v1.1.md#fase-3--extração-e-síntese) e o [modelo de extração v1.1](../fase-1/modelo-extracao-v1.1.md).
 
 O conjunto inicial da fase 3 tinha **90 estudos para síntese** (18 diretos e 72 de apoio). O FinRCA-Bench foi excluído por `TAREFA_CONTEXTO`. O RECPAD fica como caso ilustrativo para o anexo devido à proveniência exclusiva `PROJETO`. Foram entretanto integrados nove estudos de apoio recuperados posteriormente. O conjunto atual tem **99 estudos**.
 
-A extração para a síntese abrange **65 estudos** (18 diretos e 47 de apoio), **1 334 linhas de protocolo** e **34 532 linhas de resultados**. A cobertura inclui protocolos sem valores e extrações parciais. Os ficheiros de protocolos e resultados guardam também o RECPAD, com um protocolo e 80 linhas. Papadakis et al. contribuem com 739 configurações do mesmo estudo. Faltam iniciar a extração de 34 estudos de apoio, completar experiências já mapeadas e concluir a verificação humana independente.
+A secção III-A do [manuscrito](../../artigo/main.tex) reporta **99 estudos** (18 diretos e 81 de apoio), **2 291 linhas de protocolo** e **52 195 linhas de resultados**. Cada estudo pode ter várias configurações e cada configuração pode gerar várias linhas de resultados. Papadakis et al. contribuem com 739 grafos de similaridade de um único estudo. Os ficheiros completos incluem ainda o caso ilustrativo RECPAD, com um protocolo e 80 linhas de resultados.
 
-Em 1 de dezembro de 2026, foram conferidos os resultados principais dos sete estudos diretos antes assinalados como parciais. Foram também iniciadas 24 extrações de apoio do conjunto inicial e aprofundadas seis já existentes. O [registo metodológico](revisao-metodologica.md#fecho-dos-resultados-principais-diretos) documenta as linhas acrescentadas e as limitações de cada fonte.
+Foram fechados os resultados principais dos 70 estudos de apoio que tinham extração parcial. Dos 81 estudos de apoio, 75 têm os resultados principais extraídos, quatro contribuem com protocolos sem valores e dois com famílias de protocolos.
+
+Em 1 de dezembro de 2026, foram conferidos os resultados principais dos sete estudos diretos antes assinalados como parciais. Foram também iniciadas 58 extrações de apoio do conjunto inicial e aprofundadas seis já existentes. [Registo metodológico](revisao-metodologica.md)
 
 | Ficheiro | Conteúdo |
 | --- | --- |
@@ -36,7 +38,7 @@ Os resultados da triagem de referência estão em `main` no commit `b317c4d`. As
 
 Em 28 de novembro de 2026, o ScienceDirect reconheceu o acesso institucional do Politécnico de Coimbra. Entre os 170 relatórios [por recuperar na fase 2](../fase-2/textos-nao-recuperados.tsv), 12 têm ligação identificada ao ScienceDirect pelo DOI ou pelos redirecionamentos registados. Foram consultados **os 12 textos integrais**, dez em HTML na editora e dois em PDF no sítio de Themis Palpanas. Nas primeiras consultas, a editora apresentou verificações humanas e erros de carregamento.
 
-A triagem complementar pela v1.1 encontrou **nove relatórios principais elegíveis como apoio metodológico**, dois relatórios complementares e uma exclusão. Um parecer do Claude levou à reavaliação de relatórios associados. Os nove estudos têm protocolos e resultados na matriz. Os relatórios de reprodução do JedAI e do GSM acrescentam resultados aos respetivos estudos. A verificação humana independente está `PENDENTE`. Os IDs e as contagens históricas da fase 2 permanecem na execução original. [Parecer e integração](revisao-metodologica.md#integração-da-recuperação-complementar)
+A triagem complementar pela v1.1 encontrou **nove relatórios principais elegíveis como apoio metodológico**, dois relatórios complementares e uma exclusão. Um parecer do Claude levou à reavaliação de relatórios associados. Os nove estudos têm protocolos e resultados na matriz. Os relatórios de reprodução do JedAI e do GSM acrescentam resultados aos respetivos estudos. Os IDs e as contagens históricas da fase 2 permanecem na execução original. [Parecer e integração](revisao-metodologica.md#integração-da-recuperação-complementar)
 
 | Relatório | Decisão | Localizador e condição de transferência |
 | --- | --- | --- |

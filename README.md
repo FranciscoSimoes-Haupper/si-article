@@ -8,7 +8,7 @@ Revisão de âmbito sobre métodos e protocolos de avaliação do emparelhamento
 | --- | --- | --- |
 | [1 · Protocolo e piloto](survey/fase-1/README.md) | Concluída em 20 de novembro de 2026 | Protocolo v1.1, consultas, pesquisa-piloto e modelo de extração. |
 | [2 · Pesquisa e seleção](survey/fase-2/README.md) | Concluída em 28 de novembro de 2026 para as fontes acessíveis | Execução segundo a v1.0, com 92 estudos no corpus, decisões de triagem, contagens PRISMA e desvios documentados. |
-| [3 · Extração e síntese](survey/fase-3/README.md) | Em curso | Matriz e síntese provisórias. Extração complementar e verificação independente pendentes. |
+| [3 · Extração e síntese](survey/fase-3/README.md) | Resultados principais extraídos | Mapa provisório de 99 estudos, com 2 291 linhas de protocolo e 52 195 linhas de resultados. |
 | [4 · Redação e revisão](survey/fase-4/README.md) | Rascunho provisório revisto | Manuscrito, matriz de evidência, fluxo de seleção, taxonomia e reprodução do RECPAD. |
 
 ## Painel de pesquisa
